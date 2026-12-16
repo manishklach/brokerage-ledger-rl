@@ -1,5 +1,7 @@
 # Evaluation protocols
 
+For a first endpoint comparison, see [the synthetic baseline](open-models.md#1-run-a-synthetic-baseline).
+
 See the [canonical benchmark table](../README.md#benchmarks) for scores, run settings, and limits.
 
 ## Evaluate locally against broker evidence

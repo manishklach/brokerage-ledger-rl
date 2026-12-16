@@ -1,5 +1,7 @@
 # Ledger and query workflow
 
+For a new broker, start with the [integration guide and runnable example](integration.md).
+
 See the [canonical benchmark table](../README.md#benchmarks) for scores, run settings, and limits.
 
 ## Run the local workflow

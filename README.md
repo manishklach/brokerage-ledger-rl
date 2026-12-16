@@ -1,21 +1,80 @@
 # Brokerage Ledger RL
 
-A local-first brokerage ledger that reconciles option lots, calculates portfolio
-figures, and reports the rows behind its answers. The browser computes figures
-from a local report. Hosted Inkling 2 Mini interprets free-form questions and
-returns a structured query plan.
+**Help a brokerage explain a trade, trace the calculation to source rows and
+identify when evidence is missing.** This local-first Python toolkit
+reconstructs option lots, compares them with broker records and turns
+reviewed cases into tests for open-weight language models.
 
-[Release v0.4.0](https://github.com/manishklach/brokerage-ledger-rl/releases/tag/v0.4.0) · [Blog Part 1](BLOG.md) · [Blog Part 2](BLOG_PART_2.md) · [Apache 2.0](LICENSE)
+[How we can help a brokerage](docs/brokerage-pilot.md) · [Integration guide](docs/integration.md) · [Open models and RL](docs/open-models.md) · [Roadmap](docs/roadmap.md) · [Benchmarks](#benchmarks)
+
+## Start with a support ticket
+
+> My confirmation shows 150. Why does the report show a gain of 50?
+
+In this fictional example, row 3 records two contracts bought for 200.
+Row 2 closes one for 150. FIFO allocates 100 of opening cost to that
+contract, leaving a **provisional gain of 50**. Remove row 3 and the same
+sale leaves **one unmatched contract and an unknown gain**. An analyst
+can now request the opening fill before explaining the result to a client.
+
+Run both cases from a checkout with Python 3.11+. No data files or GPU required.
+
+```bash
+python -m docs.broker_demo
+```
+
+## What we bring to a brokerage
+
+| Team | How we can help | Start here |
+| --- | --- | --- |
+| Operations and support | Investigate discrepancies, identify the missing evidence and measure how long cases take to resolve. | [Scope a pilot](docs/brokerage-pilot.md) |
+| Data engineering | Map an export to a common ledger and reconcile cash, dates, inventory and source rows. | [Build a reader](docs/integration.md) |
+| ML and product | Test a preferred model on verifiable tasks and measure whether post-training helps. | [Compare models](docs/open-models.md) |
+
+**The same evidence can serve the desk and the training team.** The ledger
+computes amounts and flags gaps. A model can interpret a question or propose
+supporting rows. A verifier can reject a plausible response that cites the
+wrong fill. The broker's reported lots remain separate from our reconstruction.
+
+The case definitions, scoring rules and audit trail can survive a model
+change. The repository includes Qwen3-8B supervised and reinforcement
+learning pilots and a separate Inkling 2 Mini LoRA experiment. Other
+open-weight models can be evaluated through a compatible endpoint.
+Training a new architecture requires a compatible recipe and validation.
 
 ## Current status
 
+This is a prototype with one supported CSV integration. Additional broker
+readers, desk integrations and production controls are [planned work](docs/roadmap.md).
+
 - The ledger supports FIFO partial settlements, quarantines unresolved events,
   and defaults to effective dates across monthly and annual reports.
-- The private Site serves stock Inkling 2 Mini on an on-demand L4. It handles
+- The separate private Site was tested with stock Inkling 2 Mini on an on-demand L4. It handles
   ticker-level realized P&L, snapshot unrealized P&L, and recorded dividends.
 - The Inkling attention LoRA pilot ran on one RTX PRO 6000 Blackwell. Step 12
   was selected on synthetic teacher-forced NLL. The paired generation
   comparison on broker evidence remains unfinished.
+
+## Quickstart
+
+For an existing supported export, use Python 3.11 or newer. The ledger CLI uses the standard library.
+
+```bash
+python -m pip install .
+ledger-review private/inputs/transactions.csv --realized private/inputs/realized.csv --year 2026 --date-basis effective --format json --output ledger-report.json
+python -m unittest discover
+```
+
+The CLI requires an explicit output path outside a `private` directory.
+Choose a location you control because the report contains financial data.
+It records source-file hashes, row counts, date basis, and package version.
+Exit codes are 0 for clean output, 1 for a completed report with unresolved
+evidence or rejected rows, and 2 for invalid input or a failed invariant.
+
+Effective reporting uses the transaction date and broker Transaction Closed
+Date when supplied. Posted mode uses Posted Date and broker Closed Date.
+The report preserves both source dates. Use the broker's tax statement for
+its reported tax period.
 
 ## Benchmarks
 
@@ -73,30 +132,9 @@ tasks. Private source rows and raw scorecards stay local.
 See [evaluation protocols](docs/evals.md), [training and recovery](docs/training.md),
 and the [portfolio rubric](PORTFOLIO_QUESTION_BENCHMARK.md).
 
-## Quickstart
-
-Use Python 3.11 or newer. The ledger CLI uses the standard library.
-
-```bash
-python -m pip install .
-ledger-review private/inputs/transactions.csv   --realized private/inputs/realized.csv --year 2026   --date-basis effective --format json --output ledger-report.json
-python -m unittest discover
-```
-
-The CLI requires an explicit output path outside a `private` directory.
-Choose a location you control because the report contains financial data.
-It records source-file hashes, row counts, date basis, and package version.
-Exit codes are 0 for clean output, 1 for a completed report with unresolved
-evidence or rejected rows, and 2 for invalid input or a failed invariant.
-
-Effective reporting uses the transaction date and broker Transaction Closed
-Date when supplied. Posted mode uses Posted Date and broker Closed Date.
-The report preserves both source dates. Use the broker's tax statement for
-its reported tax period.
-
 ## Query a portfolio report
 
-Generate a browser-readable report from transactions, realized lots, and a
+The private Site is separate from this checkout. Generate a browser-readable report from transactions, realized lots, and a
 dated holdings export. Adjust the period and snapshot date to your records.
 
 ```bash
@@ -122,3 +160,5 @@ and checkpoints outside Git. The historical commands use the ignored
 The ledger remains the source for calculations and unresolved status.
 
 Schwab is the first supported CSV integration. See [broker export coverage](docs/workflow.md#broker-integrations) and the [production ledger spec](PRODUCTION_LEDGER_SPEC.md).
+
+[Release v0.4.0](https://github.com/manishklach/brokerage-ledger-rl/releases/tag/v0.4.0) · [Blog Part 1](BLOG.md) · [Blog Part 2](BLOG_PART_2.md) · [Apache 2.0](LICENSE)

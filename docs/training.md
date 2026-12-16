@@ -1,5 +1,7 @@
 # Training and checkpoint recovery
 
+For model selection and portability, see [open models and RL](open-models.md).
+
 See the [canonical benchmark table](../README.md#benchmarks) for scores, run settings, and limits.
 
 ## Post-train on synthetic data
