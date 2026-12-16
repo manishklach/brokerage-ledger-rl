@@ -8,6 +8,37 @@ We can build a read-only review that shows the opening cost, closing cash,
 dates and source rows behind that difference. When the opening record is
 missing, the reviewer sees what to request next.
 
+## What changes after the first investigation
+
+Consider a support desk that receives several tickets about gains after
+partial assignments. An analyst finds that the export omitted one settlement
+event. That discovery can change how the brokerage handles the next ticket.
+
+1. **Operations** checks which other closes rely on the missing event and
+   requests corrected records. Affected cases stay open.
+2. **Engineering** turns the discrepancy into two fictional fixtures, one
+   with the settlement and one without it. Every reader update must preserve
+   the correct inventory and identify incomplete evidence.
+3. **The model team** tests whether a proposed assistant cites the right
+   fills and asks for evidence when it is missing. A model upgrade must
+   pass the same checks before it reaches the desk.
+
+This is a proposed workflow. Detecting an omitted event requires an
+independent control, such as a position statement or a settlement feed.
+The ledger cannot infer every omission from an internally consistent file.
+
+### Make the business case with desk data
+
+For a pilot, count eligible tickets per month and measure average analyst
+minutes per ticket before and during parallel review. Include investigation,
+verification, escalations and rework. Multiply the difference in minutes by
+monthly ticket volume and divide by 60 to estimate staff hours released.
+
+For example, **1,200 tickets × 5 minutes saved ÷ 60 = 100 hours per month**.
+These figures are illustrative. Report additional infrastructure and
+maintenance costs separately. Count time savings only if independent review
+finds that accuracy and escalation quality meet the agreed thresholds.
+
 ## Choose the first workflow
 
 | Team | Question we can investigate | What we would deliver |

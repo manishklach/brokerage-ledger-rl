@@ -7,6 +7,20 @@ reviewed cases into tests for open-weight language models.
 
 [How we can help a brokerage](docs/brokerage-pilot.md) · [Integration guide](docs/integration.md) · [Open models and RL](docs/open-models.md) · [Roadmap](docs/roadmap.md) · [Benchmarks](#benchmarks)
 
+## Why this matters to a brokerage
+
+When a client disputes a gain, the answer can depend on a single fill,
+a partial assignment or a posting date. A support agent needs to know
+which record explains the difference. Operations needs to know whether
+the same problem affects other accounts.
+
+**A resolved ticket can become a test every future model must pass.**
+We can help a brokerage capture the evidence behind a decision, turn the
+failure pattern into a regression test and run it whenever a feed, rule
+or model changes. The brokerage keeps a growing library of cases grounded
+in its own business. The [pilot plan](docs/brokerage-pilot.md) measures
+whether that translates into fewer escalations and faster, accurate reviews.
+
 ## Start with a support ticket
 
 > My confirmation shows 150. Why does the report show a gain of 50?
@@ -41,6 +55,20 @@ change. The repository includes Qwen3-8B supervised and reinforcement
 learning pilots and a separate Inkling 2 Mini LoRA experiment. Other
 open-weight models can be evaluated through a compatible endpoint.
 Training a new architecture requires a compatible recipe and validation.
+
+## Where GPU partners can help
+
+We are seeking **time-limited GPU access or compute credits** to answer a
+specific question. Can a tuned model cite more correct fills without
+confirming claims that lack evidence?
+
+Our first priority is to finish the paired Inkling evaluation. Next we
+plan to evaluate **NVIDIA Nemotron** alongside Inkling and Qwen under
+matched conditions. Nemotron has not been integrated, trained or scored here.
+The ledger and local demo run on CPU. GPU time would fund repeated model
+generation, adapter training and controlled RL experiments.
+
+[See the GPU experiments and deliverables](docs/roadmap.md#gpu-partnership) · [Compare open models](docs/open-models.md)
 
 ## Current status
 

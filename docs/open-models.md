@@ -22,6 +22,21 @@ it. The code license does not grant rights to model weights. Train a fresh
 adapter for each compatible base revision. The reusable pieces are the case
 definitions, split policy, reference answers, rewards and tests.
 
+## Candidate for evaluation — NVIDIA Nemotron
+
+[NVIDIA Nemotron](https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/)
+is on the roadmap. We have no integration, training run or benchmark result
+for this family. We would select one instruction checkpoint after checking
+its model card, license, memory requirements and serving support.
+
+First test whether it can distinguish a missing opening fill from a valid
+partial allocation and cite integer row IDs. Check the tokenizer and
+completion format on synthetic examples before running a comparison.
+A successful API call establishes connectivity only. Compare exact answers,
+false confirmations, latency and cost with Inkling and Qwen on the same
+cases. Advance to adapter training only for persistent, measurable failures.
+See the [GPU experiment plan](roadmap.md#gpu-partnership).
+
 ## 1. Run a synthetic baseline
 
 From the checkout, use Python 3.11+, curl and an approved server exposing
